@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<!-- saved from url=(0064)file:///C:/Users/LabUser08/Downloads/online_viewer_net%20(2).htm -->
+<html lang="ro"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caracteristicile Plantelor - Atlas Biologic</title>
+    <link href="./Caracteristicile Plantelor - Atlas Biologic_files/css2" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2d6a4f;
+            --primary-light: #40916c;
+            --primary-dark: #1b4332;
+            --accent: #d8f3dc;
+            --bg: #f8faf8;
+            --card-bg: #ffffff;
+            --text: #1a1a1a;
+            --text-light: #666;
+            --border: #e0e7e0;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-hover: 0 8px 30px rgba(0,0,0,0.12);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-light) 100%);
+            min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            position: relative; overflow: hidden; padding: 2rem;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5c-5 10-15 15-15 25s10 15 15 15 15-5 15-15-10-15-15-25z' fill='none' stroke='rgba(255,255,255,0.05)' stroke-width='1'/%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+        .hero-content { text-align: center; z-index: 2; max-width: 800px; }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 5vw, 4rem); color: white; margin-bottom: 1rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); animation: fadeInUp 1s ease-out; }
+        .hero p { font-size: 1.25rem; color: rgba(255,255,255,0.9); margin-bottom: 2rem; animation: fadeInUp 1s ease-out 0.2s both; }
+        .scroll-indicator { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); animation: bounce 2s infinite; cursor: pointer; }
+        .scroll-indicator svg { width: 40px; height: 40px; stroke: white; stroke-width: 2; fill: none; }
+
+        .nav { position: fixed; top: 0; left: 0; right: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); z-index: 1000; padding: 1rem 2rem; box-shadow: 0 2px 10px rgba(0,0,0,0.05); transform: translateY(-100%); transition: transform 0.3s ease; }
+        .nav.visible { transform: translateY(0); }
+        .nav-content { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--primary); font-weight: 700; }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text); font-weight: 500; transition: color 0.3s; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--primary); transition: width 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .section { max-width: 1200px; margin: 0 auto; padding: 6rem 2rem; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); color: var(--primary-dark); margin-bottom: 1rem; text-align: center; }
+        .section-subtitle { text-align: center; color: var(--text-light); font-size: 1.1rem; margin-bottom: 3rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+        .chars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-top: 3rem; }
+        .char-card { background: var(--card-bg); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); transition: var(--transition); border: 1px solid var(--border); position: relative; cursor: pointer; }
+        .char-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, var(--primary), var(--primary-light)); transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease; z-index: 2; }
+        .char-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-hover); }
+        .char-card:hover::before { transform: scaleX(1); }
+        .char-card.active { transform: scale(1.02); box-shadow: 0 12px 40px rgba(45, 106, 79, 0.2); }
+        .char-image { width: 100%; height: 200px; object-fit: cover; display: block; transition: transform 0.5s ease; }
+        .char-card:hover .char-image { transform: scale(1.05); }
+        .char-image-container { position: relative; overflow: hidden; height: 200px; }
+        .char-image-overlay { position: absolute; bottom: 0; left: 0; right: 0; height: 60px; background: linear-gradient(transparent, rgba(0,0,0,0.3)); pointer-events: none; }
+        .char-number { position: absolute; top: 1rem; left: 1rem; width: 40px; height: 40px; background: rgba(255,255,255,0.95); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; font-weight: 700; color: var(--primary); box-shadow: 0 2px 8px rgba(0,0,0,0.15); z-index: 2; }
+        .char-content { padding: 1.5rem 2rem 2rem; }
+        .char-card h3 { font-size: 1.25rem; margin-bottom: 0.75rem; color: var(--primary-dark); transition: color 0.3s; }
+        .char-card p { color: var(--text-light); font-size: 0.95rem; }
+        .char-detail { max-height: 0; overflow: hidden; transition: max-height 0.5s ease, opacity 0.3s ease, padding 0.3s ease; opacity: 0; }
+        .char-card.active .char-detail { max-height: 250px; opacity: 1; padding-top: 1rem; margin-top: 1rem; border-top: 1px solid var(--border); }
+        .char-detail p { font-size: 0.9rem; line-height: 1.7; color: var(--text-light); }
+        .expand-hint { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1rem; font-size: 0.85rem; color: var(--primary); font-weight: 500; transition: gap 0.3s; }
+        .char-card:hover .expand-hint { gap: 0.75rem; }
+        .expand-arrow { transition: transform 0.3s; }
+        .char-card.active .expand-arrow { transform: rotate(180deg); }
+
+        .search-container { max-width: 500px; margin: 0 auto 3rem; position: relative; }
+        .search-input { width: 100%; padding: 1rem 1.5rem; border: 2px solid var(--border); border-radius: 50px; font-size: 1rem; font-family: 'Inter', sans-serif; transition: var(--transition); outline: none; }
+        .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(45, 106, 79, 0.1); }
+        .search-icon { position: absolute; right: 1.5rem; top: 50%; transform: translateY(-50%); color: var(--text-light); }
+
+        .table-container { background: var(--card-bg); border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; margin-top: 3rem; border: 1px solid var(--border); }
+        .table-header { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: white; padding: 2rem; text-align: center; }
+        .table-header h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 1.25rem 1.5rem; text-align: left; border-bottom: 1px solid var(--border); transition: background 0.3s; }
+        th { background: var(--accent); color: var(--primary-dark); font-weight: 600; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.5px; }
+        tr { cursor: pointer; transition: var(--transition); }
+        tr:hover { background: rgba(45, 106, 79, 0.05); }
+        tr.expanded { background: rgba(45, 106, 79, 0.08); }
+        .expand-icon { display: inline-block; width: 20px; height: 20px; margin-right: 0.5rem; transition: transform 0.3s; color: var(--primary); }
+        tr.expanded .expand-icon { transform: rotate(90deg); }
+        .row-detail { display: none; background: var(--bg); padding: 0; }
+        .row-detail.show { display: table-row; }
+        .row-detail td { padding: 0; }
+        .detail-content { padding: 1.5rem 2rem; border-left: 3px solid var(--primary); margin: 0.5rem 0; }
+        .detail-content h4 { color: var(--primary-dark); margin-bottom: 0.75rem; font-size: 1rem; }
+        .detail-content ul { list-style: none; padding: 0; }
+        .detail-content li { padding: 0.4rem 0; padding-left: 1.5rem; position: relative; color: var(--text-light); font-size: 0.95rem; }
+        .detail-content li::before { content: ''; position: absolute; left: 0; top: 50%; width: 8px; height: 8px; background: var(--primary-light); border-radius: 50%; transform: translateY(-50%); }
+        .badge { display: inline-block; padding: 0.35rem 0.75rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600; transition: transform 0.3s; }
+        .badge:hover { transform: scale(1.05); }
+        .badge-green { background: #d4edda; color: #155724; }
+        .badge-blue { background: #cce5ff; color: #004085; }
+
+        .filter-container { display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .filter-btn { padding: 0.75rem 1.5rem; border: 2px solid var(--primary); background: transparent; color: var(--primary); border-radius: 30px; cursor: pointer; font-weight: 600; transition: var(--transition); font-family: 'Inter', sans-serif; }
+        .filter-btn:hover, .filter-btn.active { background: var(--primary); color: white; transform: translateY(-2px); }
+
+        .algae-section { background: linear-gradient(180deg, var(--bg) 0%, #eef5ee 100%); }
+        .algae-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem; }
+        .algae-card { background: var(--card-bg); border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); transition: var(--transition); border: 1px solid var(--border); cursor: pointer; }
+        .algae-card:hover { transform: translateY(-5px) scale(1.02); box-shadow: var(--shadow-hover); }
+        .algae-card.open { transform: translateY(-5px); }
+        .algae-header { padding: 2rem; color: white; position: relative; overflow: hidden; }
+        .algae-header::after { content: ''; position: absolute; top: -50%; right: -20%; width: 200px; height: 200px; background: rgba(255,255,255,0.1); border-radius: 50%; }
+        .algae-green .algae-header { background: linear-gradient(135deg, #52b788, #2d6a4f); }
+        .algae-red .algae-header { background: linear-gradient(135deg, #e63946, #9b2226); }
+        .algae-brown .algae-header { background: linear-gradient(135deg, #bc6c25, #7f4f24); }
+        .algae-gold .algae-header { background: linear-gradient(135deg, #dda15e, #bc6c25); }
+        .algae-header h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; position: relative; z-index: 1; }
+        .algae-header .latin { font-size: 0.9rem; opacity: 0.9; font-style: italic; margin-top: 0.25rem; }
+        .algae-body { padding: 2rem; }
+        .algae-body .info-row { display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
+        .algae-body .info-row:last-child { border-bottom: none; }
+        .algae-body .label { font-weight: 600; color: var(--text-light); font-size: 0.9rem; }
+        .algae-body .value { color: var(--text); font-weight: 500; }
+        .examples { margin-top: 1rem; padding-top: 1rem; border-top: 2px solid var(--accent); }
+        .examples h4 { font-size: 0.9rem; color: var(--primary); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 1px; }
+        .example-tag { display: inline-block; background: var(--accent); color: var(--primary-dark); padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.85rem; margin: 0.25rem; font-weight: 500; transition: var(--transition); cursor: pointer; }
+        .example-tag:hover { background: var(--primary); color: white; transform: translateY(-2px); }
+        .algae-extra { max-height: 0; overflow: hidden; transition: max-height 0.5s ease, padding 0.3s ease; background: var(--bg); }
+        .algae-card.open .algae-extra { max-height: 300px; padding: 1.5rem 2rem; }
+        .algae-extra h4 { color: var(--primary-dark); margin-bottom: 0.75rem; font-size: 1rem; }
+        .algae-extra p { color: var(--text-light); font-size: 0.9rem; line-height: 1.7; }
+
+        .tooltip { position: relative; }
+        .tooltip-text { visibility: hidden; background: var(--primary-dark); color: white; text-align: center; padding: 0.5rem 1rem; border-radius: 8px; position: absolute; z-index: 100; bottom: 125%; left: 50%; transform: translateX(-50%); opacity: 0; transition: opacity 0.3s; font-size: 0.85rem; white-space: nowrap; pointer-events: none; }
+        .tooltip:hover .tooltip-text { visibility: visible; opacity: 1; }
+
+        .quiz-section { background: var(--primary-dark); color: white; position: relative; overflow: hidden; }
+        .quiz-section::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='20' r='2' fill='rgba(255,255,255,0.05)'/%3E%3C/svg%3E"); }
+        .quiz-container { max-width: 800px; margin: 0 auto; position: relative; z-index: 1; }
+        .quiz-card { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border-radius: 24px; padding: 3rem; border: 1px solid rgba(255,255,255,0.2); }
+        .quiz-question { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 2rem; text-align: center; }
+        .quiz-options { display: grid; gap: 1rem; }
+        .quiz-option { background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.2); border-radius: 16px; padding: 1.25rem; cursor: pointer; transition: all 0.3s ease; text-align: center; font-size: 1.1rem; position: relative; overflow: hidden; }
+        .quiz-option::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent); transition: left 0.5s; }
+        .quiz-option:hover::before { left: 100%; }
+        .quiz-option:hover { background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.4); transform: translateX(5px); }
+        .quiz-option.correct { background: rgba(82, 183, 136, 0.3); border-color: #52b788; animation: pulse 0.5s; }
+        .quiz-option.wrong { background: rgba(230, 57, 70, 0.3); border-color: #e63946; animation: shake 0.5s; }
+        .quiz-progress { display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 2rem; }
+        .quiz-dot { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,0.3); transition: all 0.3s; cursor: pointer; }
+        .quiz-dot.active { background: white; transform: scale(1.2); }
+        .quiz-dot.answered { background: #52b788; }
+        .quiz-score { text-align: center; font-size: 1.25rem; margin-top: 2rem; }
+        .progress-bar-container { width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; margin-bottom: 2rem; overflow: hidden; }
+        .progress-bar { height: 100%; background: linear-gradient(90deg, #52b788, #74c69d); border-radius: 3px; transition: width 0.5s ease; width: 0%; }
+
+        .footer { background: var(--primary-dark); color: rgba(255,255,255,0.8); text-align: center; padding: 3rem 2rem; }
+        .footer p { font-size: 0.9rem; }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); } 40% { transform: translateX(-50%) translateY(-10px); } 60% { transform: translateX(-50%) translateY(-5px); } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.02); } }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+        .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .chars-grid { grid-template-columns: 1fr; }
+            .algae-grid { grid-template-columns: 1fr; }
+            .quiz-card { padding: 2rem 1.5rem; }
+            th, td { padding: 1rem; font-size: 0.9rem; }
+            .filter-container { gap: 0.5rem; }
+            .filter-btn { padding: 0.5rem 1rem; font-size: 0.9rem; }
+        }
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--primary-light); border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+    </style>
+</head>
+<body>
+
+    <nav class="nav visible" id="navbar">
+        <div class="nav-content">
+            <div class="nav-logo">Plantele</div>
+            <ul class="nav-links">
+                <li><a href="file:///C:/Users/LabUser08/Downloads/online_viewer_net%20(2).htm#caracteristici">Caracteristici</a></li>
+                <li><a href="file:///C:/Users/LabUser08/Downloads/online_viewer_net%20(2).htm#clasificare">Clasificare</a></li>
+                <li><a href="file:///C:/Users/LabUser08/Downloads/online_viewer_net%20(2).htm#alge">Alge</a></li>
+                <li><a href="file:///C:/Users/LabUser08/Downloads/online_viewer_net%20(2).htm#quiz">Quiz</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Caracteristicile Plantelor</h1>
+            <p>Descoperă lumea fascinantă a regnului vegetal — de la algele microscopică până la plantele vasculare complexe</p>
+        </div>
+        <div class="scroll-indicator" onclick="document.getElementById(&#39;caracteristici&#39;).scrollIntoView({behavior:&#39;smooth&#39;})">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"></path></svg>
+        </div>
+    </section>
+
+    <section class="section" id="caracteristici">
+        <h2 class="section-title fade-in visible">Caracteristici Generale</h2>
+        <p class="section-subtitle fade-in visible">Plantele sunt organisme vii cu proprietăți unice care le diferențiază de alte regnuri</p>
+        
+        <div class="search-container fade-in visible">
+            <input type="text" class="search-input" id="charSearch" placeholder="Caută o caracteristică..." onkeyup="searchCharacteristics()">
+            <span class="search-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg></span>
+        </div>
+        
+        <div class="chars-grid" id="charsGrid">
+            <div class="char-card fade-in visible" onclick="toggleCard(this)">
+                <div class="char-image-container">
+                    <img src="./Caracteristicile Plantelor - Atlas Biologic_files/Labeled-Plant-Cell-Diagram.png" alt="Celulă eucariotă cu nucleu individualizat" class="char-image" onerror="this.style.display=&#39;none&#39;">
+                    <div class="char-image-overlay"></div>
+                    <div class="char-number">01</div>
+                </div>
+                <div class="char-content">
+                    <h3>Eucariote</h3>
+                    <p>Celulele plantelor au nucleu individualizat, delimitat de o membrană nucleară.</p>
+                    <div class="char-detail"><p>Prezența nucleului true și a organitelor membranare (mitocondrii, cloroplaste, reticul endoplasmatic) permite compartimentalizarea funcțiilor celulare și o eficiență metabolică superioară procariotelor.</p></div>
+                    <div class="expand-hint"><span>Click pentru detalii</span><span class="expand-arrow">▼</span></div>
+                </div>
+            </div>
+            
+            <div class="char-card fade-in visible" onclick="toggleCard(this)">
+                <div class="char-image-container">
+                    <img src="./Caracteristicile Plantelor - Atlas Biologic_files/Figure_30_01_02f.jpg" alt="Țesuturi pluricelulare la microscop" class="char-image" onerror="this.style.display=&#39;none&#39;">
+                    <div class="char-image-overlay"></div>
+                    <div class="char-number">02</div>
+                </div>
+                <div class="char-content">
+                    <h3>Pluricelulare</h3>
+                    <p>Organisme formate din multiple celule organizate în țesuturi și organe.</p>
+                    <div class="char-detail"><p>Diferențierea celulară conduce la formarea de țesuturi specializate: parenchim, colenhim, sclerenchim, țesuturi conductoare (xilem și floem), epidermă și țesuturi meristematice.</p></div>
+                    <div class="expand-hint"><span>Click pentru detalii</span><span class="expand-arrow">▼</span></div>
+                </div>
+            </div>
+            
+            <div class="char-card fade-in visible" onclick="toggleCard(this)">
+                <div class="char-image-container">
+                    <img src="./Caracteristicile Plantelor - Atlas Biologic_files/2.19.1-(4).png" alt="Cloroplast și fotosinteză" class="char-image" onerror="this.style.display=&#39;none&#39;">
+                    <div class="char-image-overlay"></div>
+                    <div class="char-number">03</div>
+                </div>
+                <div class="char-content">
+                    <h3>Fotoautotrofe</h3>
+                    <p>Își produc singure hrana prin fotosinteză, transformând energia luminoasă.</p>
+                    <div class="char-detail"><p>Clorofila absoarbe lumina în spectrul roșu și albastru. Reacția de fotosinteză: 6CO₂ + 6H₂O + lumină → C₆H₁₂O₆ + 6O₂. Are loc în cloroplaste, în special în granele tilacoidiene.</p></div>
+                    <div class="expand-hint"><span>Click pentru detalii</span><span class="expand-arrow">▼</span></div>
+                </div>
+            </div>
+            
+            <div class="char-card fade-in visible" onclick="toggleCard(this)">
+                <div class="char-image-container">
+                    <img src="./Caracteristicile Plantelor - Atlas Biologic_files/cellwallfigure1.jpg" alt="Structura peretelui celular din celuloză" class="char-image" onerror="this.style.display=&#39;none&#39;">
+                    <div class="char-image-overlay"></div>
+                    <div class="char-number">04</div>
+                </div>
+                <div class="char-content">
+                    <h3>Perete Celular</h3>
+                    <p>Prezintă perete celular din celuloză care oferă susținere și protecție.</p>
+                    <div class="char-detail"><p>Peretele primar conține celuloză, hemiceluloză și pectine. Peretele secundar (la plantele lemnoase) conține lignină pentru rigiditate suplimentară. Plasmodesmele asigură comunicarea între celule.</p></div>
+                    <div class="expand-hint"><span>Click pentru detalii</span><span class="expand-arrow">▼</span></div>
+                </div>
+            </div>
+            
+            <div class="char-card fade-in visible" onclick="toggleCard(this)">
+                <div class="char-image-container">
+                    <img src="./Caracteristicile Plantelor - Atlas Biologic_files/q97-h2-1-what-soil-is.webp" alt="Rădăcini fixate în sol" class="char-image" onerror="this.style.display=&#39;none&#39;">
+                    <div class="char-image-overlay"></div>
+                    <div class="char-number">05</div>
+                </div>
+                <div class="char-content">
+                    <h3>Fixate de Substrat</h3>
+                    <p>Lipsite de mobilitate activă; mișcarea se realizează doar prin creștere.</p>
+                    <div class="char-detail"><p>Deși fixate, plantele prezintă mișcări vegetale: nutație (mișcări de explorare), fototropism (orientare spre lumină), geotropism (răspuns la gravitație), tigmotropism (atingere) și nictinastie (somnul plantelor).</p></div>
+                    <div class="expand-hint"><span>Click pentru detalii</span><span class="expand-arrow">▼</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="clasificare" style="background: white;">
+        <h2 class="section-title fade-in visible">Clasificarea Plantelor</h2>
+        <p class="section-subtitle fade-in visible">După diferențierea țesuturilor conductoare și a organelor vegetative</p>
+        
+        <div class="filter-container fade-in visible">
+            <button class="filter-btn" onclick="filterTable(&#39;all&#39;)">Toate</button>
+            <button class="filter-btn" onclick="filterTable(&#39;avasculare&#39;)">Avasculare</button>
+            <button class="filter-btn active" onclick="filterTable(&#39;vasculare&#39;)">Vasculare</button>
+        </div>
+        
+        <div class="table-container fade-in visible">
+            <div class="table-header"><h3>Sistem de Clasificare</h3></div>
+            <table id="classTable">
+                <thead>
+                    <tr><th>Categorie</th><th>Caracteristici</th><th>Grupe incluse</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    <tr class="avasculare-row" onclick="toggleRow(this)" style="display: none;">
+                        <td><span class="expand-icon">▶</span><strong>Plante avasculare</strong></td>
+                        <td>Fără țesuturi conductoare (xilem și floem)</td>
+                        <td>Algele pluricelulare, <em>Filum Bryophyta</em> (muscii)</td>
+                        <td><span class="badge badge-green">Primitive</span></td>
+                    </tr>
+                    <tr class="row-detail avasculare-row">
+                        <td colspan="4">
+                            <div class="detail-content">
+                                <h4>Detalii suplimentare:</h4>
+                                <ul>
+                                    <li>Absorbția apei se face prin toată suprafața corpului</li>
+                                    <li>Reproducerea predominant prin spori</li>
+                                    <li>Nu au flori, semințe sau fructe</li>
+                                    <li>Dependentă de apă pentru reproducere</li>
+                                    <li>Înălțime limitată datorită lipsei țesuturilor conductoare</li>
+                                </ul>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr class="vasculare-row" onclick="toggleRow(this)" style="display: table-row;">
+                        <td><span class="expand-icon">▶</span><strong>Plante vasculare (Traheofite)</strong></td>
+                        <td>Cu țesuturi conductoare specializate pentru transportul apei și substanțelor nutritive</td>
+                        <td><em>Filum Pteridophyta</em> (ferigile), <em>Filum Spermatophyta</em> (gimnosperme și angiosperme)</td>
+                        <td><span class="badge badge-blue">Evoluate</span></td>
+                    </tr>
+                    <tr class="row-detail vasculare-row">
+                        <td colspan="4">
+                            <div class="detail-content">
+                                <h4>Detalii suplimentare:</h4>
+                                <ul>
+                                    <li>Xilemul transportă apă și săruri minerale de la rădăcină la frunze</li>
+                                    <li>Floemul transportă substanțe organice (zaharuri) de la frunze la restul plantei</li>
+                                    <li>Permit creșterea în înălțime (arbori gigantici)</li>
+                                    <li>Prezența sistemului de conducere permite colonizarea uscatului</li>
+                                    <li>Spermatofitele reproduc prin semințe, independent de apă</li>
+                                </ul>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="section algae-section" id="alge">
+        <h2 class="section-title fade-in visible">Algele Pluricelulare</h2>
+        <p class="section-subtitle fade-in visible">Organisme acvatice fotoautotrofe cu corp vegetativ nediferențiat (tal)</p>
+        
+        <div class="algae-grid">
+            <div class="algae-card algae-green fade-in visible" onclick="toggleAlgae(this)">
+                <div class="algae-header"><h3>Alge Verzi</h3><div class="latin">Chlorophyta</div></div>
+                <div class="algae-body">
+                    <div class="info-row"><span class="label">Pigmenți</span><span class="value tooltip">Clorofila a și b<span class="tooltip-text">Pigmenți primari pentru fotosinteză</span></span></div>
+                    <div class="info-row"><span class="label">Substanță de rezervă</span><span class="value">Amidon</span></div>
+                    <div class="examples"><h4>Exemple</h4><span class="example-tag">Spirogyra</span><span class="example-tag">Cladophora</span><span class="example-tag">Ulva</span><span class="example-tag">Volvox</span></div>
+                </div>
+                <div class="algae-extra"><h4>Caracteristici distincte:</h4><p>Asemănări strânse cu plantele terestre (stocare amidon în plastide, perete celular din celuloză, clorofile identice). Volvox prezintă o organizare colonială complexă cu diferențiere celulară. Spirogyra are cloroplaste spiralate vizibile la microscop.</p></div>
+            </div>
+
+            <div class="algae-card algae-red fade-in visible" onclick="toggleAlgae(this)">
+                <div class="algae-header"><h3>Alge Roșii</h3><div class="latin">Rhodophyta</div></div>
+                <div class="algae-body">
+                    <div class="info-row"><span class="label">Pigmenți</span><span class="value">Ficoeritrină, ficocianină</span></div>
+                    <div class="info-row"><span class="label">Substanță de rezervă</span><span class="value">Floridean amidon</span></div>
+                    <div class="examples"><h4>Exemple</h4><span class="example-tag">Chondrus crispus</span><span class="example-tag">Porphyra</span><span class="example-tag">Corallina</span></div>
+                </div>
+                <div class="algae-extra"><h4>Caracteristici distincte:</h4><p>Prezintă pigmenți accesorari (ficobiliproteine) care le conferă culoarea roșie. Majoritatea sunt marine și trăiesc la adâncimi mari unde lumina albastră penetrează. Nu au flageli în nici un stadiu al ciclului de viață. Multe specii au importanță economică (agar-agar, carrageenan).</p></div>
+            </div>
+
+            <div class="algae-card algae-brown fade-in visible" onclick="toggleAlgae(this)">
+                <div class="algae-header"><h3>Alge Brune</h3><div class="latin">Phaeophyta</div></div>
+                <div class="algae-body">
+                    <div class="info-row"><span class="label">Pigmenți</span><span class="value">Clorofila a, c + fucoxantină</span></div>
+                    <div class="info-row"><span class="label">Substanță de rezervă</span><span class="value">Laminarină, manitol</span></div>
+                    <div class="examples"><h4>Exemple</h4><span class="example-tag">Nereocystis</span><span class="example-tag">Sargassum</span><span class="example-tag">Laminaria</span><span class="example-tag">Fucus</span></div>
+                </div>
+                <div class="algae-extra"><h4>Caracteristici distincte:</h4><p>Cele mai mari alge, atingând zeci de metri (kelp). Fucoxantina (pigment brun) maschează culoarea verde a clorofilei. Prezintă diferențiere a talului în structuri asemănătoare organelor: rizoizi (ancorare), stipe (tulpini) și lame (frunze). Unele formează păduri submarine.</p></div>
+            </div>
+
+            <div class="algae-card algae-gold fade-in visible" onclick="toggleAlgae(this)">
+                <div class="algae-header"><h3>Alge Aurii</h3><div class="latin">Chrysophyta</div></div>
+                <div class="algae-body">
+                    <div class="info-row"><span class="label">Pigmenți</span><span class="value">Clorofila a, c + fucoxantină</span></div>
+                    <div class="info-row"><span class="label">Substanță de rezervă</span><span class="value">Crisolaminarină, uleiuri</span></div>
+                    <div class="examples"><h4>Exemple</h4><span class="example-tag">Diatomee</span><span class="example-tag">Silicoflagelate</span><span class="example-tag">Dinoflagelate</span></div>
+                </div>
+                <div class="algae-extra"><h4>Caracteristici distincte:</h4><p>Diatomeele au perete celular din silice (dioxid de siliciu) cu ornamente elaborate. Sunt indicatori ecologici importanți. Producția de oxigen pe planctonul diatomic contribuie semnificativ la oxigenul atmosferic. Unele specii produc toxine (florile de apă roșie).</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section quiz-section" id="quiz">
+        <div class="quiz-container">
+            <h2 class="section-title fade-in visible" style="color: white;">Testează-ți Cunoștințele</h2>
+            <p class="section-subtitle fade-in visible" style="color: rgba(255,255,255,0.8);">Răspunde la întrebări pentru a verifica ce ai învățat</p>
+            
+            <div class="quiz-card fade-in visible">
+                <div class="progress-bar-container"><div class="progress-bar" id="progressBar" style="width: 20%;"></div></div>
+                <div class="quiz-progress" id="quizProgress"><div class="quiz-dot  answered" onclick="jumpToQuestion(0)"></div><div class="quiz-dot active " onclick="jumpToQuestion(1)"></div><div class="quiz-dot  " onclick="jumpToQuestion(2)"></div><div class="quiz-dot  " onclick="jumpToQuestion(3)"></div><div class="quiz-dot  " onclick="jumpToQuestion(4)"></div></div>
+                <div class="quiz-question" id="quizQuestion"><span style="opacity:0.7;font-size:0.9rem">Întrebarea 2 din 5</span><br>Ce tip de organisme sunt plantele din punct de vedere al nutriției?</div>
+                <div class="quiz-options" id="quizOptions"><div class="quiz-option" onclick="selectOption(0)">Heterotrofe</div><div class="quiz-option" onclick="selectOption(1)">Mixotrofe</div><div class="quiz-option" onclick="selectOption(2)">Fotoautotrofe</div><div class="quiz-option" onclick="selectOption(3)">Chemoautotrofe</div></div>
+                <div class="quiz-score" id="quizScore"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>Atlas Biologic — Caracteristicile Plantelor | Materia de biologie vegetală</p>
+        <p style="margin-top: 0.5rem; opacity: 0.7;">Creat pentru studiul regnului vegetal</p>
+    </footer>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => { navbar.classList.toggle('visible', window.scrollY > 100); });
+
+        const observer = new IntersectionObserver((entries) => { entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        function toggleCard(card) { document.querySelectorAll('.char-card').forEach(c => { if(c!==card) c.classList.remove('active'); }); card.classList.toggle('active'); }
+        function searchCharacteristics() { const input = document.getElementById('charSearch').value.toLowerCase(); document.querySelectorAll('.char-card').forEach(card => { card.style.display = card.textContent.toLowerCase().includes(input) ? 'block' : 'none'; }); }
+        function toggleRow(row) { const detail = row.nextElementSibling; if(detail && detail.classList.contains('row-detail')) { row.classList.toggle('expanded'); detail.classList.toggle('show'); } }
+        function filterTable(type) { const rows = document.querySelectorAll('#classTable tbody tr:not(.row-detail)'); const details = document.querySelectorAll('.row-detail'); document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active')); event.target.classList.add('active'); rows.forEach((row, i) => { const show = type==='all' || row.classList.contains(type+'-row'); row.style.display = show ? 'table-row' : 'none'; if(!show) details[i].classList.remove('show'); }); }
+        function toggleAlgae(card) { card.classList.toggle('open'); }
+
+        const quizData = [
+            { question: "Care este substanța de rezervă la algele verzi?", options: ["Glicogen", "Amidon", "Crisolaminarină", "Uleiuri"], correct: 1, explanation: "Algele verzi stochează amidon în plastide, asemănător plantelor terestre superioare." },
+            { question: "Ce tip de organisme sunt plantele din punct de vedere al nutriției?", options: ["Heterotrofe", "Mixotrofe", "Fotoautotrofe", "Chemoautotrofe"], correct: 2, explanation: "Plantele sunt fotoautotrofe deoarece își sintetizează singure substanțele organice folosind energia luminii." },
+            { question: "Care dintre următoarele NU are țesuturi conductoare?", options: ["Feriga", "Mossul", "Conifera", "Floarea-soarelui"], correct: 1, explanation: "Mossurile (Bryophyta) sunt plante avasculare, lipsite de xilem și floem." },
+            { question: "Din ce este format peretele celular al plantelor?", options: ["Chitină", "Celuloză", "Pectină", "Lignină"], correct: 1, explanation: "Peretele celular primar al plantelor este format din celuloză, hemiceluloză și pectine." },
+            { question: "Ce pigmenți conțin algele roșii?", options: ["Clorofila a și b", "Ficoeritrină și ficocianină", "Fucoxantină", "Caroten"], correct: 1, explanation: "Ficobiliproteinele (ficoeritrină și ficocianină) le conferă culoarea roșie specifică." }
+        ];
+
+        let currentQuestion = 0, score = 0, answered = false;
+        function initQuiz() { updateProgress(); showQuestion(); }
+        function updateProgress() { document.getElementById('quizProgress').innerHTML = quizData.map((_,i) => `<div class="quiz-dot ${i===currentQuestion?'active':''} ${i<currentQuestion?'answered':''}" onclick="jumpToQuestion(${i})"></div>`).join(''); document.getElementById('progressBar').style.width = (currentQuestion/quizData.length*100)+'%'; }
+        function showQuestion() { answered=false; const q=quizData[currentQuestion]; document.getElementById('quizQuestion').innerHTML=`<span style="opacity:0.7;font-size:0.9rem">Întrebarea ${currentQuestion+1} din ${quizData.length}</span><br>${q.question}`; document.getElementById('quizOptions').innerHTML=q.options.map((opt,i)=>`<div class="quiz-option" onclick="selectOption(${i})">${opt}</div>`).join(''); document.getElementById('quizScore').textContent=''; }
+        function selectOption(index) { if(answered) return; answered=true; const q=quizData[currentQuestion]; const options=document.querySelectorAll('.quiz-option'); options[index].classList.add(index===q.correct?'correct':'wrong'); if(index!==q.correct) options[q.correct].classList.add('correct'); else score++; document.getElementById('quizScore').innerHTML=`<p style="margin-top:1rem;font-size:0.95rem;opacity:0.9">${q.explanation}</p>`; setTimeout(()=>{ currentQuestion++; if(currentQuestion<quizData.length){updateProgress();showQuestion();}else{showFinalScore();} }, 2500); }
+        function jumpToQuestion(index) { if(index>=currentQuestion) return; currentQuestion=index; updateProgress(); showQuestion(); }
+        function showFinalScore() { const pct=Math.round(score/quizData.length*100); let msg=''; if(pct===100) msg='Excelent! Cunoști perfect materia!'; else if(pct>=80) msg='Foarte bine! Mai ai puțin de învățat.'; else if(pct>=60) msg='Bine! Reviziuiește materialul pentru detalii.'; else msg='Mai studiază! Fiecare încercare te ajută să înveți.'; document.getElementById('quizQuestion').innerHTML='Quiz finalizat!'; document.getElementById('quizOptions').innerHTML=''; document.getElementById('quizScore').innerHTML=`<p style="font-size:1.5rem;margin-bottom:0.5rem"><strong>${score}/${quizData.length}</strong> răspunsuri corecte</p><p style="font-size:1.1rem;margin-bottom:1.5rem">${pct}% — ${msg}</p><button onclick="resetQuiz()" style="background:white;color:var(--primary-dark);border:none;padding:1rem 2rem;border-radius:30px;font-size:1rem;cursor:pointer;font-weight:600;transition:all 0.3s">Începe din nou</button>`; updateProgress(); }
+        function resetQuiz() { currentQuestion=0; score=0; initQuiz(); }
+
+        const quizObserver = new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting && currentQuestion===0) initQuiz(); }); }, {threshold:0.5});
+        quizObserver.observe(document.getElementById('quiz'));
+
+        document.querySelectorAll('a[href^="#"]').forEach(a=>{ a.addEventListener('click',function(e){ e.preventDefault(); document.querySelector(this.getAttribute('href')).scrollIntoView({behavior:'smooth'}); }); });
+    </script>
+
+'''
+
+with open('/mnt/agents/output/plante_biologie.html', 'w', encoding='utf-8') as f:
+    f.write(html_content)
+
+print(f"Fișier salvat: {len(html_content):,} caractere")
+print("Imagini încărcate din surse externe (URL) - fișier mult mai mic")
+</body></html>
